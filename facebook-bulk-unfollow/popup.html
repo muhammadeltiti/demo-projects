@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facebook Bulk Unfollow</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      width: 320px;
+      background: #f0f2f5;
+      color: #1c1e21;
+    }
+
+    header {
+      background: #1877f2;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header svg {
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notice {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #664d03;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .instructions {
+      background: #fff;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.8;
+      color: #444;
+      border: 1px solid #ddd;
+    }
+
+    .instructions ol {
+      padding-left: 16px;
+    }
+
+    .instructions a {
+      color: #1877f2;
+      text-decoration: none;
+    }
+
+    .settings {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .setting-row label {
+      font-size: 12px;
+      color: #444;
+      flex: 1;
+    }
+
+    .setting-row input[type="number"] {
+      width: 64px;
+      padding: 4px 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .status-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      font-size: 13px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+
+    .stat-label {
+      color: #65676b;
+    }
+
+    .stat-value {
+      font-weight: 600;
+      color: #1c1e21;
+    }
+
+    .stat-value.green { color: #2d7d46; }
+    .stat-value.red   { color: #c0392b; }
+
+    #progressBar {
+      height: 6px;
+      background: #e4e6ea;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    #progressFill {
+      height: 100%;
+      background: #1877f2;
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    #statusMsg {
+      font-size: 11px;
+      color: #65676b;
+      margin-top: 6px;
+      min-height: 16px;
+      word-break: break-word;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #startBtn {
+      background: #1877f2;
+      color: #fff;
+    }
+
+    #startBtn:hover:not(:disabled) {
+      background: #166fe5;
+    }
+
+    #startBtn:disabled {
+      background: #bcc0c4;
+      cursor: not-allowed;
+    }
+
+    #stopBtn {
+      background: #e4e6ea;
+      color: #1c1e21;
+      display: none;
+    }
+
+    #stopBtn:hover {
+      background: #d8dadf;
+    }
+
+    footer {
+      font-size: 10px;
+      color: #8a8d91;
+      text-align: center;
+      padding: 8px 16px 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="12" fill="white" fill-opacity="0.2"/>
+      <path d="M13 21.9v-8.9h3l.4-3.5H13V7.8c0-1 .3-1.7 1.7-1.7H16.5V3.1C16 3.1 15 3 13.8 3c-2.6 0-4.4 1.6-4.4 4.5V9.5H6.5V13h2.9v8.9c.9.1 1.7.1 2.6.1s1.1 0 1-.1z" fill="white"/>
+    </svg>
+    <h1>Facebook Bulk Unfollow</h1>
+  </header>
+
+  <div class="body">
+    <div class="notice">
+      <strong>How to use:</strong>
+      <ol style="padding-left:16px; margin-top:4px;">
+        <li>Go to your <strong>Facebook Following</strong> page</li>
+        <li>Come back here and press <em>Start Unfollowing</em></li>
+      </ol>
+      <div style="margin-top:6px;">
+        <a id="goFollowingLink" href="#" target="_blank" style="color:#664d03; font-weight:600;">
+          → Open your Following page
+        </a>
+      </div>
+    </div>
+
+    <div class="settings">
+      <div class="setting-row">
+        <label>Delay between actions (ms)</label>
+        <input type="number" id="delayInput" value="1500" min="500" max="10000" step="100" />
+      </div>
+      <div class="setting-row">
+        <label>Max to unfollow (0 = unlimited)</label>
+        <input type="number" id="limitInput" value="0" min="0" max="5000" step="1" />
+      </div>
+    </div>
+
+    <div class="status-box">
+      <div class="stat-row">
+        <span class="stat-label">Unfollowed</span>
+        <span class="stat-value green" id="countUnfollowed">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Skipped / errors</span>
+        <span class="stat-value red" id="countErrors">0</span>
+      </div>
+      <div id="progressBar"><div id="progressFill"></div></div>
+      <div id="statusMsg">Idle — navigate to your Following page first.</div>
+    </div>
+
+    <button class="btn" id="startBtn">Start Unfollowing</button>
+    <button class="btn" id="stopBtn">Stop</button>
+  </div>
+
+  <footer>Use responsibly. Large batches may trigger Facebook rate limits.</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
